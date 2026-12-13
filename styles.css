@@ -1,0 +1,383 @@
+/* Ruhig, warm, große Flächen. Eine Akzentfarbe: Sonnenaufgang. */
+:root {
+  --bg: #F7F1E8;
+  --surface: #FFFDF9;
+  --ink: #2B2622;
+  --muted: #8A8079;
+  --line: #E8DFD3;
+  --ring: #D3C6B6;
+  --accent: #E07A3F;
+  --accent-soft: #F7DCC9;
+  --danger: #C2412D;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 2px 8px rgba(60, 40, 20, 0.04);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1714;
+    --surface: #25211D;
+    --ink: #F3ECE3;
+    --muted: #9C9289;
+    --line: #36302A;
+    --ring: #5E554C;
+    --accent: #F09A5E;
+    --accent-soft: #4A3324;
+    --danger: #F07A66;
+    --shadow: none;
+  }
+}
+
+/* Abend: ruhig und gedämpft. Nachtblau statt Orange, weicher Lavendel als Akzent,
+   weniger Kontrast, damit nichts grell wirkt. */
+body[data-routine="abend"] {
+  --bg: #EFEEF4;
+  --surface: #FAFAFD;
+  --ink: #2A2B38;
+  --muted: #7D7F91;
+  --line: #DEDDE8;
+  --ring: #C4C2D4;
+  --accent: #7468B8;
+  --accent-soft: #E3E0F3;
+  --danger: #B5524A;
+  --shadow: 0 1px 2px rgba(30, 30, 70, 0.05), 0 2px 8px rgba(30, 30, 70, 0.04);
+  --celebrate-bg: linear-gradient(165deg, #6E6AB0 0%, #45478A 50%, #262A52 100%);
+  --celebrate-duration: 1700ms;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-routine="abend"] {
+    --bg: #12151F;
+    --surface: #1B1F2C;
+    --ink: #D9DAE6;
+    --muted: #868AA0;
+    --line: #272B3A;
+    --ring: #474C63;
+    --accent: #958CD0;
+    --accent-soft: #252640;
+    --danger: #D98C86;
+    --shadow: none;
+    --celebrate-bg: linear-gradient(165deg, #4F4D8C 0%, #33366A 50%, #1A1D38 100%);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input { font: inherit; color: inherit; }
+button { touch-action: manipulation; cursor: pointer; }
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding:
+    calc(env(safe-area-inset-top) + 20px)
+    calc(env(safe-area-inset-right) + 18px)
+    calc(env(safe-area-inset-bottom) + 32px)
+    calc(env(safe-area-inset-left) + 18px);
+}
+
+/* Kopf */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.edit-toggle {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 10px 4px 10px 16px;
+  min-height: 44px;
+}
+h1 {
+  margin: 2px 0 18px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Fortschritt */
+.progress { margin-bottom: 20px; }
+.progress-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 250ms ease;
+}
+.progress-text {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liste */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Zeilen nie breiter als der Bildschirm */
+  gap: 10px;
+}
+
+/* Abhak-Zeile: die ganze Zeile ist die Tap-Fläche */
+.step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+.step:active { transform: scale(0.985); }
+
+.check {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ring);
+  display: grid;
+  place-items: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.check svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.step-title { flex: 1; overflow-wrap: anywhere; }
+
+.step[aria-pressed="true"] { background: var(--accent-soft); box-shadow: none; }
+.step[aria-pressed="true"] .check { background: var(--accent); border-color: var(--accent); }
+.step[aria-pressed="true"] .check svg { opacity: 1; transform: scale(1); }
+.step[aria-pressed="true"] .step-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Alles erledigt */
+.done-banner {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Leerer Zustand */
+.empty {
+  padding: 28px 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.empty p { margin: 0 0 18px; color: var(--muted); font-size: 17px; line-height: 1.45; }
+
+.primary {
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  min-height: 50px;
+  padding: 0 22px;
+}
+
+/* Bearbeiten */
+.edit-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.edit-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  font-size: 17px; /* ab 16px zoomt iOS beim Tippen nicht */
+  outline: none;
+}
+.icon-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.icon-btn:active { background: var(--line); }
+.icon-btn:disabled { opacity: 0.25; }
+.icon-btn.delete { color: var(--danger); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 17px;
+  outline: none;
+}
+.add-form input:focus { border-style: solid; border-color: var(--accent); }
+
+.hint {
+  margin: 18px 4px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Abschluss-Screen ---------- */
+.celebrate {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding:
+    calc(env(safe-area-inset-top) + 24px)
+    calc(env(safe-area-inset-right) + 28px)
+    calc(env(safe-area-inset-bottom) + 24px)
+    calc(env(safe-area-inset-left) + 28px);
+  background: var(--celebrate-bg, linear-gradient(160deg, #F4AA68 0%, #EC8A55 45%, #D9603F 100%));
+  color: #fff;
+  text-align: center;
+}
+.celebrate[hidden] { display: none; }
+
+.celebrate-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.celebrate-mark svg { width: 88px; height: 88px; margin-bottom: 14px; }
+.celebrate-kicker {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.celebrate-title {
+  margin: 0;
+  max-width: 13ch;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.celebrate-sub {
+  margin: 6px 0 0;
+  font-size: 17px;
+  opacity: 0.9;
+}
+.celebrate-back {
+  align-self: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 99px;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.celebrate-back:active { background: rgba(255, 255, 255, 0.15); }
+
+/* Nur direkt nach dem letzten Häkchen: Welle breitet sich vom Tipp-Punkt über den Screen aus,
+   danach erscheint der Text gestaffelt. Beim späteren Öffnen steht der Screen ohne Animation. */
+.celebrate.is-entering {
+  animation: celebrate-wash var(--celebrate-duration, 1200ms) var(--ease-out) both;
+}
+.celebrate.is-entering .c-item {
+  animation: celebrate-rise 500ms var(--ease-out) both;
+  animation-delay: calc(450ms + var(--i, 0) * 70ms);
+}
+
+@keyframes celebrate-wash {
+  from { clip-path: circle(0px at var(--x, 50%) var(--y, 50%)); }
+  to { clip-path: circle(var(--r, 150vmax) at var(--x, 50%) var(--y, 50%)); }
+}
+@keyframes celebrate-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes celebrate-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  /* Sanfter: nur einblenden, keine Bewegung */
+  .celebrate.is-entering { animation: celebrate-fade 300ms ease both; }
+  .celebrate.is-entering .c-item { animation: celebrate-fade 300ms ease both; animation-delay: 150ms; }
+}

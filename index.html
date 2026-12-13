@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Morgenroutine</title>
+  <meta name="theme-color" content="#F7F1E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">
+
+  <!-- Als App vom Home-Bildschirm: Vollbild, eigener Name, eigenes Icon -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Morgen">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-routine="morgen">
+  <main class="app">
+    <header class="top">
+      <div class="top-row">
+        <p class="date" id="date"></p>
+        <button class="edit-toggle" id="edit-toggle" type="button">Bearbeiten</button>
+      </div>
+      <h1 id="heading">Guten Morgen</h1>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="progress-text" id="progress-text"></p>
+      </div>
+    </header>
+
+    <section id="view"></section>
+  </main>
+
+  <!-- Abschluss: legt sich als Farbwelle über alles, sobald der letzte Step abgehakt ist -->
+  <div class="celebrate" id="celebrate" hidden role="status">
+    <div class="celebrate-inner">
+      <div class="celebrate-mark c-item" style="--i: 0" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="27" stroke-width="3.5"/>
+          <path d="M21 33l7.5 7.5L44 25" stroke-width="4.5"/>
+        </svg>
+      </div>
+      <p class="celebrate-kicker c-item" style="--i: 1">Routine geschafft</p>
+      <h2 class="celebrate-title c-item" style="--i: 2" id="celebrate-title"></h2>
+      <p class="celebrate-sub c-item" style="--i: 3" id="celebrate-sub"></p>
+    </div>
+    <button class="celebrate-back c-item" style="--i: 5" id="celebrate-back" type="button">Liste ansehen</button>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
